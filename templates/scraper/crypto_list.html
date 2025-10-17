@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crypto Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f6fa; }
+        h1 { text-align: center; color: #2f3640; }
+        table { width: 80%; margin: 20px auto; border-collapse: collapse; }
+        th, td { padding: 10px; border: 1px solid #dcdde1; text-align: center; }
+        th { background: #718093; color: white; }
+        tr:nth-child(even) { background: #f1f2f6; }
+        .button {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            padding: 10px;
+            background: #44bd32;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Crypto Tracker</h1>
+    <a href="#" class="button" onclick="location.reload()">Refresh Data</a>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Symbol</th>
+            <th>Price (USD)</th>
+            <th>Market Cap</th>
+            <th>Last Updated</th>
+        </tr>
+        {% load humanize %}
+
+        {% for crypto in cryptos %}
+        <tr>
+            <td>{{ crypto.name }}</td>
+            <td>{{ crypto.symbol }}</td>
+            <td>${{ crypto.price_usd|floatformat:2 }}</td>
+            <td>${{ crypto.market_cap|intcomma }}</td>
+            <td>{{ crypto.last_updated }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No data yet. Run the scraper!</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
