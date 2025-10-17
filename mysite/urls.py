@@ -13,14 +13,15 @@ Class-based views
 Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
-from django.urls import path
-from . import views
+    """
+from django.contrib import admin
+from django.urls import path, include
 
 urlpatterns = [
-    path('', views.crypto_list, name='crypto_list'),
-    path('update/', views.update_crypto_data, name='update_crypto'),
+    path('admin/', admin.site.urls),
+    path('date/webscraping/', include('scraper.urls')),  # includes scraper app
 ]
+
 
 
 
